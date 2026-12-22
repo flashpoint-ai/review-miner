@@ -1,5 +1,7 @@
 # Review Miner
 
+**Live demo:** [review-miner-pi.vercel.app](https://review-miner-pi.vercel.app) (made-up data to start, free, no keys)
+
 **Hundreds of reviews, a few real problems. Review Miner groups the complaints into ranked pain points, with the quotes to prove each one.**
 
 Paste an App Store link or open a CSV of reviews from anywhere. You get what people complain about most, what's rising, and what they said, word for word. It's free, with no model and no API key. The rules are in this repo, so you can see why a review landed where it did.
