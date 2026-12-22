@@ -1,0 +1,7 @@
+# Keep local files and build output out of Vercel uploads.
+node_modules
+.next
+.env
+.env.*
+.DS_Store
+*.zip
