@@ -34,7 +34,7 @@ npm run dev
 
 | Source | How |
 | --- | --- |
-| App Store | Paste the link. It reads up to 500 recent reviews for that country |
+| App Store | Paste the link. It reads up to 500 recent reviews for that country. Apple's feed often skips pages, so you may get fewer, and it tells you when that happens |
 | A CSV or JSON export | Needs a `review` column (`text`, `content` and `body` work too). `rating` and `date` make the results better |
 | Anything you can copy | One review per line. Start a line with `2 stars:` to add a rating |
 

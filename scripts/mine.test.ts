@@ -111,11 +111,17 @@ test("Apple's feed: tries other spellings, stops at a short page, reports gaps",
   assert.equal(result.name, "Demo");
   assert.equal(result.reviews.length, 112);
   assert.deepEqual(result.missing, [2]);
-  assert.ok(!calls.some((u) => u.includes("page=5")));
+  assert.ok(!calls.slice(11).some((u) => u.includes("page=5"))); // nothing past the short page after the first round
 });
 
 test("Apple's feed: a fully empty feed is an error, not zero complaints", async () => {
   await assert.rejects(fetchAppStore("123456789", "us", async () => ({ ok: true, json: async () => ({ feed: {} }) })), /came back empty/);
+});
+
+test("Apple's feed: empty early pages don't end the search", async () => {
+  const result = await fetchAppStore("123456789", "us", async (url) => ({ ok: true, json: async () => (url.includes("page=9/") ? page(50, 0) : { feed: {} }) }));
+  assert.equal(result.reviews.length, 50);
+  assert.deepEqual(result.missing, [1, 2, 3, 4, 5, 6, 7, 8, 10]);
 });
 
 test("the report and the survey prompt", () => {
