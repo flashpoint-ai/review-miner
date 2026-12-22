@@ -55,7 +55,7 @@ Only collect reviews you're allowed to use. Check a site's terms before you copy
 
 ### How good is it?
 
-We ran it on 3,000 unhappy reviews, each over 25 characters, from a [public set of Android app reviews](https://huggingface.co/datasets/sealuzh/app_reviews) and read 90 of the matches. About 9 in 10 were in the right theme. A little under half of the reviews matched any theme. Many of the rest were too vague to sort, and some were in other languages.
+We ran it on 3,000 unhappy reviews, each over 25 characters, from a [public set of Android app reviews](https://huggingface.co/datasets/sealuzh/app_reviews) and read 90 of the matches. About 9 in 10 were in the right theme. A little under half of the reviews matched any theme. Many of the rest were too vague to sort, and some were in other languages. The rules for updates, logins and removed features were widened after that check.
 
 So trust the order at the top more than the exact counts, and read the quotes. The themes are written for English.
 

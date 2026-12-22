@@ -62,12 +62,26 @@ test("trends need 30 dated reviews on each side", () => {
 
 test("a theme per kind of problem", () => {
   const examples: Record<string, string> = {
-    crash: "It won't open", broken: "Does not work", update: "Terrible since the last update", slow: "It's so laggy", price: "Not worth it", billing: "I want a refund",
+    crash: "It won't open", broken: "Does not work", update: "Terrible since the last update", removed: "You took away the camera view", slow: "It's so laggy", price: "Not worth it", billing: "I want a refund",
     ads: "Pop-ups everywhere", support: "They never replied", login: "Can't sign in", sync: "Lost all my notes", hard: "Not very intuitive", missing: "I wish it had folders",
     battery: "Drains my battery", notify: "Too many notifications", privacy: "Wants my location", delivery: "My order never arrived", quality: "Fell apart in a week", fit: "Runs small",
   };
   assert.deepEqual(Object.keys(examples).sort(), THEMES.map((t) => t.id).sort());
   for (const [id, text] of Object.entries(examples)) assert.ok(pains(text).includes(id), `${id}: ${text}`);
+});
+
+test("update complaints in plain words", () => {
+  for (const text of ["New app update is terrible.", "Hate the new version.", "Roll back the update.", "Worst update ever.", "The redesign really messed up the app.", "New App is the Worst.", "Please bring back the old design!", "Bring back the last version please!"]) assert.ok(pains(text).includes("update"), text);
+  for (const text of ["I just got the new version.", "Please update the schedule.", "Slow updates during the race."]) assert.ok(!pains(text).includes("update"), text);
+});
+
+test("being signed out is a login problem", () => {
+  for (const text of ["It keeps signing me out", "Logs me out daily", "Constant logouts"]) assert.ok(pains(text).includes("login"), text);
+});
+
+test("asking for a feature back isn't asking for the old version", () => {
+  assert.deepEqual(pains("Bring back the in-car cameras."), ["removed"]);
+  assert.deepEqual(pains("Bring back the previous version."), ["update"]);
 });
 
 test("reads CSV with quotes, line breaks, other separators and other column names", () => {
