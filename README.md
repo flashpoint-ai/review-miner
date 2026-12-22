@@ -4,6 +4,8 @@
 
 Paste an App Store link or open a CSV of reviews from anywhere. You get what people complain about most, what's rising, and what they said, word for word. It's free, with no model and no API key. The rules are in this repo, so you can see why a review landed where it did.
 
+![Complaints from a made-up budgeting app, ranked, with quotes for the top one](docs/screenshot.png)
+
 ## Try it
 
 You need Node.js 22.18 or newer. The command line has no dependencies, so there is nothing to install:
